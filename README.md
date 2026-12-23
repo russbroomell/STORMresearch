@@ -1,35 +1,40 @@
-# STORM Research
+# STORM
 
-## What's in this repo
+One research procedure, three hosts. The procedure lives in one file. The host files only say how to run it.
 
-### [`/storm` — STORM Research Paper Generator](./.claude/commands/storm.md)
+The procedure: `.claude/skills/storm/references/method.md`
 
-A Claude Code slash command that implements the Stanford STORM research method (Synthesis of Topic Outlines through Retrieval and Multi-perspective Question Asking). Type one command, get a PhD-level research paper in minutes.
+## Claude Code
 
-**Usage:**
+The skill is `.claude/skills/storm/`. In a checkout of this repo, Claude Code loads it as `/storm`.
+
 ```
-/storm [your topic]
-```
-
-**Example:**
-```
-/storm the future of nuclear energy in the United States
+/storm <topic>
 ```
 
-**How it works:**
+Example: `/storm solid-state batteries for grid storage`
 
-The command runs 4 phases automatically:
+The skill does not run unless you invoke it. It spawns four general-purpose subagents with the Agent tool, then writes the report itself.
 
-1. **Phase 1 — Multi-Perspective Scan (parallel):** Spins up 5 agents simultaneously, each researching your topic from a different expert lens: The Practitioner, The Academic, The Skeptic, The Economist, and The Historian. All 5 run at the same time.
+`argument-hint` and `disable-model-invocation` are Claude Code fields. A claude.ai skill upload rejects those keys. For that upload, keep `name` and `description` only.
 
-2. **Phase 2 — Contradiction Map:** Maps where the 5 perspectives clash, ranks the evidence, and surfaces the blind spots no single perspective could find.
+## ChatGPT
 
-3. **Phase 3 — Synthesis:** Compiles everything into a research briefing with an executive summary, 5 key findings ranked by reliability, a hidden cross-perspective insight, and a specific actionable recommendation.
+1. Make a Project.
+2. Paste `chatgpt/INSTRUCTIONS.md` into the Project instructions.
+3. Upload `.claude/skills/storm/references/method.md`.
+4. Name the topic in the chat.
 
-4. **Phase 4 — Peer Review:** Self-critiques the briefing with confidence scores, bias audit, and an overall grade — the step Stanford flagged as missing from the original system.
+ChatGPT runs the four passes itself. It does not have Claude's Agent tool.
 
-**Output:** A fully compiled research paper with all four phases, formatted for reading or export to markdown.
+## Grok Bot
 
-**Why parallel agents?** The 5 expert perspectives in Phase 1 are fully independent — there's no reason to run them one at a time. Parallel execution cuts research time dramatically and, more importantly, each agent stays in its own perspective without contaminating the others.
+1. Open a one-to-one chat with the Bot.
+2. Attach `.claude/skills/storm/references/method.md`.
+3. Send the message in `grok/INSTALL.md`.
 
-**Based on:** Stanford OVAL Lab's STORM paper, published at NAACL 2024. Peer-reviewed testing showed STORM-generated articles were 25% more organized and 10% broader in coverage than single-prompt research.
+The Bot saves a skill named STORM. It is not a routine. Ask for a report by naming the topic.
+
+## Report
+
+The method file sets the order: decision, what holds, what is contested, what failed, numbers, gaps, sources. A claim without a page you opened does not go in.
